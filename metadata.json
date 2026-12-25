@@ -1,0 +1,6 @@
+{
+  "name": "Sonora",
+  "description": "Kayıpsız ses, 5 bant ekolayzır, senkronize şarkı sözleri, çevrimdışı kütüphane ve yerel müzik desteği sunan modern, reklamsız müzik çalar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
