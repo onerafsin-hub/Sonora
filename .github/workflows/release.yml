@@ -60,6 +60,17 @@ jobs:
             ./gradlew assembleRelease --no-daemon
             cp app/build/outputs/apk/release/*.apk "sonora-${{ steps.tag.outputs.name }}.apk"
           else
+            if [ ! -f debug.keystore ]; then
+              keytool -genkeypair -v \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
             ./gradlew assembleDebug --no-daemon
             cp app/build/outputs/apk/debug/*.apk "sonora-${{ steps.tag.outputs.name }}.apk"
           fi
